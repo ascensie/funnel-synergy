@@ -1,10 +1,10 @@
 {
-    "rtl_desk.bundle.css": "/assets/frappe/dist/css-rtl/desk.bundle.JPHQKPVU.css",
-    "rtl_email.bundle.css": "/assets/frappe/dist/css-rtl/email.bundle.L4TUGBQC.css",
-    "rtl_login.bundle.css": "/assets/frappe/dist/css-rtl/login.bundle.XZYYL5RG.css",
-    "rtl_print.bundle.css": "/assets/frappe/dist/css-rtl/print.bundle.MB4RB2GM.css",
-    "rtl_print_format.bundle.css": "/assets/frappe/dist/css-rtl/print_format.bundle.N2OG3F2O.css",
-    "rtl_report.bundle.css": "/assets/frappe/dist/css-rtl/report.bundle.M7RA4AB7.css",
-    "rtl_web_form.bundle.css": "/assets/frappe/dist/css-rtl/web_form.bundle.BF2LDTMX.css",
-    "rtl_website.bundle.css": "/assets/frappe/dist/css-rtl/website.bundle.N2BS65O3.css"
+    "rtl_desk.bundle.css": "/assets/frappe/dist/css-rtl/desk.bundle.DSMJSGN4.css",
+    "rtl_email.bundle.css": "/assets/frappe/dist/css-rtl/email.bundle.CVQCJ4BP.css",
+    "rtl_login.bundle.css": "/assets/frappe/dist/css-rtl/login.bundle.KW6JWAY5.css",
+    "rtl_print.bundle.css": "/assets/frappe/dist/css-rtl/print.bundle.PX7ZIFOU.css",
+    "rtl_print_format.bundle.css": "/assets/frappe/dist/css-rtl/print_format.bundle.6QDHJI53.css",
+    "rtl_report.bundle.css": "/assets/frappe/dist/css-rtl/report.bundle.43RF6C5L.css",
+    "rtl_web_form.bundle.css": "/assets/frappe/dist/css-rtl/web_form.bundle.XTUVWQY5.css",
+    "rtl_website.bundle.css": "/assets/frappe/dist/css-rtl/website.bundle.XEC5YVDS.css"
 }
