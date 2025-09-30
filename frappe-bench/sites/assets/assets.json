@@ -23,12 +23,12 @@
     "build_events.bundle.js": "/assets/frappe/dist/js/build_events.bundle.BZ5WVAA6.js",
     "file_uploader.bundle.js": "/assets/frappe/dist/js/file_uploader.bundle.XXABNVWM.js",
     "kanban_board.bundle.js": "/assets/frappe/dist/js/kanban_board.bundle.5LGG2GQ3.js",
-    "desk.bundle.css": "/assets/frappe/dist/css/desk.bundle.7BD34JBS.css",
-    "email.bundle.css": "/assets/frappe/dist/css/email.bundle.FZIRVJCB.css",
-    "login.bundle.css": "/assets/frappe/dist/css/login.bundle.TILRQW64.css",
-    "print.bundle.css": "/assets/frappe/dist/css/print.bundle.UXKB4SIX.css",
-    "print_format.bundle.css": "/assets/frappe/dist/css/print_format.bundle.3XMY6FTY.css",
-    "report.bundle.css": "/assets/frappe/dist/css/report.bundle.JBSSC6AB.css",
-    "web_form.bundle.css": "/assets/frappe/dist/css/web_form.bundle.UGKPUBF4.css",
-    "website.bundle.css": "/assets/frappe/dist/css/website.bundle.NAFRLMHN.css"
+    "desk.bundle.css": "/assets/frappe/dist/css/desk.bundle.2CFILY3I.css",
+    "email.bundle.css": "/assets/frappe/dist/css/email.bundle.QTCVTAAN.css",
+    "login.bundle.css": "/assets/frappe/dist/css/login.bundle.FCLZZB33.css",
+    "print.bundle.css": "/assets/frappe/dist/css/print.bundle.CDMQJ3BA.css",
+    "print_format.bundle.css": "/assets/frappe/dist/css/print_format.bundle.KBRGWBZS.css",
+    "report.bundle.css": "/assets/frappe/dist/css/report.bundle.HUEAYIDR.css",
+    "web_form.bundle.css": "/assets/frappe/dist/css/web_form.bundle.5K7X5ZF3.css",
+    "website.bundle.css": "/assets/frappe/dist/css/website.bundle.OXVZCWDQ.css"
 }
