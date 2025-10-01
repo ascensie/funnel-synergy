@@ -1,27 +1,32 @@
-# Zenyu Product Requirements Document (PRD)
+# Funnel Synergy Product Requirements Document (PRD)
 
 ## Goals and Background Context
 
 ### Goals
 
-Launch Zenyu as the leading all-in-one business management platform for Dutch SMBs and ZZP'ers within 6 months
-Achieve product-market fit by solving the core workflow from lead capture to payment collection in one integrated system
-Capture 100 paying customers in first 6 months with <5% monthly churn
-Enable Dutch small businesses to save 5+ hours per week on administrative tasks
-Establish Zenyu as the trusted local alternative to complex international tools like GoHighLevel
-Build foundation for Benelux expansion with scalable, multi-tenant architecture
+Launch Funnel Synergy as the leading all-in-one business management platform for Dutch SMBs and ZZP'ers within 12 months
+Achieve €100K MRR by month 12 with 500 paying customers (<5% monthly churn)
+Enable Dutch small businesses to save 15+ hours per week on administrative tasks through integrated workflows
+Establish Funnel Synergy as the trusted local alternative to GoHighLevel, optimized for Dutch business requirements
+Build on Frappe Framework foundation to leverage enterprise-grade CRM, accounting, and business tools
+Position as the "Dutch GoHighLevel" with superior local market fit (KVK, iDEAL, BTW, Dutch bookkeeping integration)
 
 ### Background Context
 
 Dutch small businesses and ZZP'ers currently waste 20-30% of potential revenue due to fragmented tools and poor lead follow-up. They juggle disconnected systems like Mailchimp for email, Calendly for bookings, MoneyBird for invoicing, and Excel for tracking - leading to lost leads, delayed payments, and 40+ hours monthly on manual data entry.
-International solutions like GoHighLevel fail the Dutch market with incorrect number formatting (€1,000.50 vs €1.000,50), missing local payment methods (iDEAL, Bancontact), lack of integration with mandatory Dutch bookkeeping software, and overwhelming complexity for non-technical users. Meanwhile, existing Dutch tools solve only single problems rather than the complete business workflow. Zenyu brings "rust in je onderneming" (peace to your business) by providing one simple, integrated system designed specifically for Dutch business culture and requirements.
+International solutions like GoHighLevel fail the Dutch market with incorrect number formatting (€1,000.50 vs €1.234,56), missing local payment methods (iDEAL, Bancontact), lack of integration with mandatory Dutch bookkeeping software, and overwhelming complexity for non-technical users. Meanwhile, existing Dutch tools solve only single problems rather than the complete business workflow.
+
+Funnel Synergy brings "rust in je onderneming" (peace to your business) by building on the proven Frappe Framework - the same foundation powering ERPNext (used by 80,000+ companies worldwide). Rather than building everything from scratch, we leverage Frappe's enterprise-grade CRM, document management, helpdesk, LMS, webshop, and chat - then add our custom Dutch accounting module and integrate best-of-breed open-source tools (Cal.com for scheduling, Listmonk for email marketing, Postiz for social media, Plane for project management, Budibase for low-code automation).
+
+This "Frappe ecosystem + Dutch optimization + smart integrations" approach delivers a complete business platform in 12 months instead of 3+ years, with the reliability of battle-tested open-source tools rather than custom-built features.
 
 ## Change Log
 
 | Date | Version | Description | Author |
 | --- | --- | --- | --- |
-| [Today] | 1.0 | Initial PRD Creation | John (PM) |
-| [Today] | 1.1 | Added recommended fixes from PM checklist | John (PM) |
+| 2025-10-01 | 1.0 | Initial PRD for Zenyu (Next.js/Supabase) | Founder |
+| 2025-10-01 | 2.0 | Major revision: Pivot to Frappe Framework foundation, renamed to Funnel Synergy | Founder |
+| 2025-10-01 | 2.1 | Updated tech stack, added Frappe ecosystem integrations, custom accounting module specs | Founder |
 
 ## Requirements
 
@@ -141,19 +146,58 @@ Performance Tests: Load testing before launch (1,000 concurrent users minimum)
 
 ### Additional Technical Assumptions and Requests
 
-Database & Backend Platform: Supabase for PostgreSQL database, authentication, real-time subscriptions, and file storage
-Authentication: Supabase Auth with email/password, magic links, and optional OAuth providers
-API Design: RESTful API with Supabase auto-generated APIs + custom Edge Functions for business logic
-File Storage: Supabase Storage for quote PDFs, logos, and attachments
-Real-time Features: Supabase Realtime for live pipeline updates and team collaboration
-Frontend State: Zustand for local state + Supabase real-time subscriptions for shared state
-Email Service: Resend for transactional emails with React Email templates
-Background Jobs: Supabase Edge Functions with pg_cron for scheduled tasks
-Row Level Security: Leverage Supabase RLS for multi-tenant data isolation
-Development Workflow: GitHub Flow with PR reviews, automated CI/CD pipeline
-Infrastructure: Vercel for frontend hosting + Supabase cloud (EU region for GDPR)
-Payment Processing: Mollie or Stripe as primary PSP for iDEAL/Bancontact integration
-Monitoring: Sentry for error tracking, Supabase Dashboard for database monitoring
+**Core Platform:**
+- Framework: Frappe Framework 15.x (Python-based full-stack framework)
+- Database: MariaDB 10.6+ (Frappe requirement, not PostgreSQL)
+- Backend Language: Python 3.10+ with Frappe's DocType system
+- Frontend: Frappe's built-in frontend stack + React 18+ for custom components
+- Authentication: Frappe's built-in auth system with role-based access control
+- Multi-tenancy: Frappe's row-level security with organization-based isolation
+
+**Frappe Ecosystem Apps (Already Installed or To Install):**
+- ✅ Frappe CRM - Contact management, deal pipeline, activity tracking
+- ✅ ERPNext - Limited scope (inventory, purchases only - NOT for accounting)
+- ✅ Frappe Builder - Landing pages, custom page builder
+- 🔄 Frappe Drive - Document storage and file sharing
+- 🔄 Frappe Helpdesk - Support ticket management
+- 🔄 Frappe LMS - Online courses and training
+- 🔄 Frappe Payments - Payment gateway integration
+- 🔄 Frappe Webshop - E-commerce functionality
+- 🔄 Frappe Chat - Real-time communication widget
+
+**Custom Development:**
+- 🏗️ Custom Dutch Accounting Module - Built natively in Frappe (NOT using ERPNext accounting or Frappe Books)
+  - DocTypes: Quote, Invoice, Payment Entry, BTW Report, Product
+  - Dutch formatting: €1.234,56 format, proper BTW calculations
+  - Integration with Mollie for iDEAL/Bancontact payments
+  - Export to Exact Online, Twinfield, Snelstart
+
+**External Tool Integrations (via REST API & Webhooks):**
+- Cal.com - Scheduling and calendar bookings (open-source Calendly alternative)
+- Listmonk - Email marketing and newsletters (self-hosted)
+- Postiz - Social media management
+- Plane - Project management (open-source Jira alternative)
+- Budibase - Low-code app builder (requires API wrapper for MariaDB compatibility)
+- Yoopta Editor - Block-based content editor
+
+**Infrastructure:**
+- Hosting: Self-hosted on LiteSpeed server (NOT NGINX)
+- Process Manager: Supervisor for Frappe processes
+- Queue System: Frappe's built-in job queue (RQ with Redis)
+- Cache: Redis 6.x for sessions and caching
+- File Storage: Local filesystem with future CDN option
+- Backup: Daily automated backups with 30-day retention
+
+**Payment & Integrations:**
+- Payment Gateway: Mollie for iDEAL, Bancontact, Credit Card
+- KVK API: Chamber of Commerce lookup and validation
+- Email Service: Frappe's email system (test deliverability first, fallback to Postmark if needed)
+- Monitoring: Frappe built-in monitoring + Sentry for error tracking
+
+**Development:**
+- Repository: Git with apps/ structure in frappe-bench
+- Testing: Frappe's unittest framework + manual QA
+- Deployment: Manual deployment via bench commands (initial), CI/CD later
 
 ## Epic List
 
@@ -164,154 +208,149 @@ Epic 4: Payment Integration & Invoice Management - Integrate iDEAL/Bancontact pa
 Epic 5: Basic Automation & Communication - Implement email automation for quote follow-ups, payment reminders, and simple workflow triggers
 Epic 6: Dashboard & Analytics - Create business overview dashboard showing pipeline health, revenue tracking, and basic performance metrics
 
-## Epic 1: Foundation & Core Infrastructure
+## Epic 1: Foundation & Frappe Setup
 
 ### Epic Goal:
 
-Establish project setup, authentication, and basic user management with Supabase integration. This foundation enables all future features while delivering immediate value through user onboarding and company profile management. All subsequent epics depend on this infrastructure.
+Create custom Funnel Synergy app within Frappe Framework, leveraging Frappe CRM (already installed) and setting up project structure for custom Dutch accounting module and external integrations. This foundation enables all subsequent development while building on proven Frappe infrastructure.
 
-### Story 1.1: Project Initialization & Setup
+### Story 1.1: Custom Frappe App Creation
 
 As a developer,
-I want to initialize the Zenyu monorepo with all necessary configurations,
-so that the team can start development with a consistent environment.
+I want to create the custom "funnel_synergy" Frappe app,
+so that we have a dedicated workspace for custom DocTypes and integrations.
 
 Acceptance Criteria:
 
-Monorepo initialized with npm workspaces or Turborepo
-Folder structure created:
+Custom Frappe app created: `bench new-app funnel_synergy`
+App installed on site: `bench --site [site] install-app funnel_synergy`
+Folder structure created in frappe-bench/apps/funnel_synergy/:
+  - accounting/ - Custom Dutch accounting module
+  - integrations/ - External API integrations (Cal.com, Listmonk, etc.)
+  - templates/ - Email and PDF templates
+  - public/ - CSS and JavaScript assets
+Git repository initialized for funnel_synergy app
+hooks.py configured for app initialization
+requirements.txt with dependencies (mollie, requests, etc.)
+Development site accessible at localhost:8000
 
-apps/web - Next.js frontend application
-apps/api - Backend API (if needed beyond Supabase)
-packages/ui - Shared UI components
-packages/shared - Shared types and utilities
-packages/email - React Email templates
-
-
-TypeScript configured with shared tsconfig
-ESLint and Prettier configured with Dutch comments support
-Git repository initialized with .gitignore
-README.md with setup instructions created
-Development environment runs with single command
-
-### Story 1.2: Supabase Integration & Database Schema
+### Story 1.2: Frappe CRM Configuration
 
 As a developer,
-I want to set up Supabase with initial database schema,
-so that we have authentication and data storage ready.
+I want to configure Frappe CRM for Dutch business requirements,
+so that it aligns with local market needs.
 
 Acceptance Criteria:
 
-Supabase project created in EU region
-Initial database schema created:
+Frappe CRM already installed and accessible
+Custom fields added to CRM Contact DocType:
+  - kvk_number (Data, 8 digits)
+  - btw_number (Data)
+  - company_legal_name (Data)
+  - iban (Data)
+  - ideal_customer (Check)
+Custom CRM stages configured in Dutch:
+  - Nieuw Lead
+  - Contact Gemaakt
+  - Offerte Verstuurd
+  - In Onderhandeling
+  - Gewonnen / Verloren
+CRM Activity types in Dutch
+Phone number validation for Dutch format (+31)
+Email templates created in Dutch
 
-organizations table (company data with KvK number)
-users table extending Supabase auth
-user_roles table for permissions
-
-
-Row Level Security (RLS) policies configured for multi-tenancy
-Database migrations setup with Supabase CLI
-Environment variables configured for local development
-Connection tested from Next.js application
-
-### Story 1.3: Authentication Flow Implementation
+### Story 1.3: Authentication & User Management
 
 As a business owner,
-I want to register and login to Zenyu,
+I want to register and login to Funnel Synergy,
 so that I can access my business management tools securely.
 
 Acceptance Criteria:
 
-Registration page with email/password in Dutch
-Email verification flow using Resend
-Login page with "remember me" option
-Password reset functionality
-Magic link login option enabled
+Frappe's built-in authentication system configured
+Login page customized with Funnel Synergy branding
+User registration with email verification
+Password reset functionality (Frappe default)
 Dutch error messages for all auth states
-Successful login redirects to dashboard
-Session management with Supabase Auth
+Multi-factor authentication (2FA) option enabled
+User roles configured:
+  - Organization Admin
+  - Sales User
+  - Accountant (read-only invoicing)
+Session management via Frappe sessions
 
-### Story 1.4: Company Profile & User Management
+### Story 1.4: Organization Setup & Multi-tenancy
 
 As a business owner,
-I want to set up my company profile and invite team members,
-so that my whole team can use Zenyu together.
+I want to set up my organization profile,
+so that all data is isolated and branded for my company.
 
 Acceptance Criteria:
 
-Company onboarding flow after first login
-Company profile form with:
-
-Company name and KvK number
-BTW number
-Address information
-Logo upload to Supabase Storage
-
-
-KvK validation and auto-complete
-User can invite team members by email
-Role assignment (Admin, User, Read-only)
-Invited users receive Dutch email via Resend
-Team members list with management options
+Organization DocType created with fields:
+  - Organization name
+  - KvK number (unique, validated)
+  - BTW number
+  - Address fields
+  - Logo (file upload)
+  - Primary color (for branding)
+Organization onboarding wizard after first login
+KVK API integration for auto-complete company details
+Multi-tenancy via Frappe's row-level security
+All DocTypes link to organization
+User invitation system within organization
+Dutch email templates for user invitations
 
 ### Story 1.5: Basic Navigation & Layout
 
 As a user,
 I want intuitive navigation and a clean layout,
-so that I can easily access all Zenyu features.
+so that I can easily access all Funnel Synergy features.
 
 Acceptance Criteria:
 
-Responsive layout with mobile support
-Main navigation with sections:
+Frappe's desk interface customized with Funnel Synergy branding
+Main workspace configured with modules:
+  - CRM (Frappe CRM)
+  - Offertes (Quotes - custom)
+  - Facturen (Invoices - custom)
+  - Dashboard
+  - Instellingen (Settings)
+Frappe's responsive layout works on mobile
+Custom homepage/dashboard created
+Dutch language set as default
+Frappe's built-in user menu for profile/logout
+Organization switcher for users in multiple orgs
+Consistent color scheme matching organization branding
 
-Dashboard (placeholder)
-Leads (placeholder)
-Quotes (placeholder)
-Settings
-
-
-User menu with profile and logout
-Company switcher if user has multiple organizations
-Dutch and English language toggle
-Loading states and error boundaries
-Consistent Zenyu branding applied
-
-## Epic 2: Lead & Contact Management
+## Epic 2: CRM Enhancement & Lead Management
 
 ### Epic Goal:
 
-Create a unified system for capturing, organizing, and managing leads from multiple sources. This epic delivers the core CRM functionality that enables users to never lose a lead again, with visual pipeline management and comprehensive contact profiles.
+Enhance Frappe CRM (already installed) with Dutch-specific features, KVK integration, and lead capture workflows. This epic customizes the proven Frappe CRM foundation to perfectly fit Dutch business requirements, enabling users to never lose a lead again.
 
-### Story 2.1: Contact Database Foundation
+### Story 2.1: Frappe CRM Contact Enhancement
 
 As a business owner,
-I want to store and manage all my contacts in one place,
-so that I have a centralized customer database.
+I want to use Frappe CRM with Dutch business fields,
+so that I can store complete company information including KVK data.
 
 Acceptance Criteria:
 
-Database schema for contacts:
-
-Basic info (name, email, phone, company)
-Custom fields support
-Tags and categories
-Contact source tracking
-
-
-Contact list view with:
-
-Search functionality
-Filter by tags/source/date
-Pagination
-Sort options
-
-
-Individual contact creation form
-Contact detail page showing all information
-Edit and delete functionality
-Dutch formatting for phone numbers
+Frappe CRM Contact DocType extended with custom fields (already done in Epic 1.2):
+  - KVK number with validation
+  - BTW number
+  - Company legal name
+  - IBAN for payments
+Frappe CRM's built-in features leveraged:
+  - Contact list view with search/filter
+  - Contact detail page with 360° view
+  - Tags and custom fields
+  - Activity timeline
+Dutch phone number formatting (+31 6 12345678)
+Contact import/export functionality
+Duplicate detection on KVK number
+Contact ownership by user/team
 
 ### Story 2.2: Lead Capture & Import
 
