@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:OFF-{YYYY}-{####}",
+ "creation": "2025-10-01 14:00:00",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "contact_person",
+  "customer_name",
+  "column_break_1",
+  "quote_date",
+  "valid_until",
+  "status",
+  "section_break_items",
+  "items",
+  "section_break_totals",
+  "net_total",
+  "btw_0",
+  "btw_9",
+  "btw_21",
+  "column_break_totals",
+  "total_btw",
+  "grand_total",
+  "section_break_notes",
+  "notes",
+  "terms_and_conditions",
+  "section_break_attachment",
+  "pdf_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Klant (Organisatie)",
+   "options": "CRM Organization",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Link",
+   "label": "Contactpersoon",
+   "options": "CRM Contact"
+  },
+  {
+   "fetch_from": "customer.organization_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Klantnaam",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "quote_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Offertedatum",
+   "reqd": 1
+  },
+  {
+   "fieldname": "valid_until",
+   "fieldtype": "Date",
+   "label": "Geldig tot",
+   "reqd": 1
+  },
+  {
+   "default": "Concept",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Concept\nVerstuurd\nGeaccepteerd\nAfgewezen\nVerlopen",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_items",
+   "fieldtype": "Section Break",
+   "label": "Offerteregels"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Zenyu Quote Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_totals",
+   "fieldtype": "Section Break",
+   "label": "Totalen"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Currency",
+   "label": "Totaal excl. BTW",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "btw_0",
+   "fieldtype": "Currency",
+   "label": "BTW 0%",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "btw_9",
+   "fieldtype": "Currency",
+   "label": "BTW 9%",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "btw_21",
+   "fieldtype": "Currency",
+   "label": "BTW 21%",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_btw",
+   "fieldtype": "Currency",
+   "label": "Totaal BTW",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Totaal incl. BTW",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break",
+   "label": "Opmerkingen en voorwaarden"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Opmerkingen"
+  },
+  {
+   "fieldname": "terms_and_conditions",
+   "fieldtype": "Text Editor",
+   "label": "Algemene Voorwaarden"
+  },
+  {
+   "fieldname": "section_break_attachment",
+   "fieldtype": "Section Break",
+   "label": "PDF"
+  },
+  {
+   "fieldname": "pdf_attachment",
+   "fieldtype": "Attach",
+   "label": "PDF Offerte"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-01 14:00:00",
+ "modified_by": "Administrator",
+ "module": "Invoicing",
+ "name": "Zenyu Quote",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "customer_name"
+}

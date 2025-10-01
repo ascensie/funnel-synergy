@@ -1,0 +1,119 @@
+{
+ "actions": [],
+ "creation": "2025-10-01 14:00:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "product",
+  "product_name",
+  "description",
+  "column_break_1",
+  "quantity",
+  "unit_of_measure",
+  "unit_price",
+  "column_break_2",
+  "btw_rate",
+  "amount",
+  "btw_amount",
+  "total_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "product",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Product",
+   "options": "Zenyu Product"
+  },
+  {
+   "fetch_from": "product.product_name",
+   "fieldname": "product_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Productnaam",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "product.description",
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Beschrijving"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Aantal",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "product.unit_of_measure",
+   "fieldname": "unit_of_measure",
+   "fieldtype": "Select",
+   "label": "Eenheid",
+   "options": "Stuk\nUur\nDag\nMaand\nJaar\nMeter\nVierkante meter\nKilogram\nLiter"
+  },
+  {
+   "fetch_from": "product.standard_rate",
+   "fieldname": "unit_price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Prijs per eenheid",
+   "options": "EUR",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "21",
+   "fetch_from": "product.default_btw_rate",
+   "fieldname": "btw_rate",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "BTW %",
+   "options": "0\n9\n21",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Bedrag (excl. BTW)",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "btw_amount",
+   "fieldtype": "Currency",
+   "label": "BTW Bedrag",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "label": "Totaal (incl. BTW)",
+   "options": "EUR",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-10-01 14:00:00",
+ "modified_by": "Administrator",
+ "module": "Invoicing",
+ "name": "Zenyu Quote Item",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
