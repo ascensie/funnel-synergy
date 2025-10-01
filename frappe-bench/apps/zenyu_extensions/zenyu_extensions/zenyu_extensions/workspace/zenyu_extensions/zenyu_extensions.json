@@ -1,0 +1,59 @@
+{
+ "charts": [],
+ "content": "[{\"id\":\"_r0iYg0Mq4\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">Zenyu Extensions</span>\",\"col\":12}},{\"id\":\"_jL8rJZnCw\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Dutch Market\",\"col\":3}},{\"id\":\"_kP9sKAmDx\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Payments\",\"col\":3}}]",
+ "creation": "2025-10-01 11:45:00",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "extension",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Zenyu Extensions",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Dutch Market",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Payments",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2025-10-01 11:45:00",
+ "modified_by": "Administrator",
+ "module": "Zenyu Extensions",
+ "name": "Zenyu Extensions",
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 20,
+ "shortcuts": [
+  {
+   "color": "Blue",
+   "format": "{} Open",
+   "label": "Dutch Market",
+   "link_to": "Dutch Market",
+   "type": "DocType"
+  },
+  {
+   "color": "Green",
+   "format": "{} Open",
+   "label": "Payments",
+   "link_to": "Payments",
+   "type": "DocType"
+  }
+ ],
+ "title": "Zenyu Extensions"
+}
