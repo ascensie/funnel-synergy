@@ -266,8 +266,8 @@ def handle_payment_failed(payment_intent):
 
 def send_payment_confirmation_email(sales_invoice, amount):
     """Send payment confirmation email to customer"""
-    # TODO: Implement email sending
-    pass
+    from zenyu_extensions.payments.email_templates import send_payment_confirmation_email as send_email
+    send_email(sales_invoice, amount, payment_method="iDEAL")
 
 @frappe.whitelist()
 def test_connection(organization):
