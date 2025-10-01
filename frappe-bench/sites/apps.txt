@@ -3,3 +3,4 @@ insights
 crm
 erpnext
 builder
+zenyu_extensions

@@ -1,0 +1,24 @@
+[project]
+name = "zenyu_extensions"
+version = "0.0.1"
+description = "Zenyu Extensions for Dutch Market - KvK integration, Dutch invoices, iDEAL payments"
+authors = [
+    { name = "Zenyu", email = "info@zenyu.nl" }
+]
+dependencies = [
+    "frappe~=15.0",
+    "requests>=2.31.0"
+]
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+# Add development dependencies here
+
+[project.entry-points."frappe"]
+zenyu_extensions = "zenyu_extensions"
