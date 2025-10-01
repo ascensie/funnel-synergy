@@ -1,9 +1,23 @@
 [
-    "tabError",
-    "tabCRM Dropdown Item",
     "tabInstalled Application",
-    "tabError Log",
+    "tabTag Link",
+    "tabCRM Dropdown Item",
+    "tabRoute History",
+    "tabCustom Field",
+    "tabDocPerm",
+    "tabPortal Menu Item",
+    "tabPrint Heading",
+    "tabDocType State",
+    "tabDocType Action",
+    "tabDocType Link",
     "tabSingles",
+    "tabPortal",
+    "tabDocType",
+    "tabPrint",
     "tabCRM",
-    "tabInstalled"
+    "tabInstalled",
+    "tabTag",
+    "tabRoute",
+    "tabCustom",
+    "tabDocField"
 ]
