@@ -47,6 +47,8 @@ def create_zenyu_quote_layout():
         doc.type = "Side Panel"
 
     doc.layout = json.dumps(layout)
+    doc.flags.ignore_validate = True
+    doc.flags.ignore_mandatory = True
     doc.save(ignore_permissions=True)
     print(f"✓ Created layout for Zenyu Quote")
 
@@ -104,6 +106,8 @@ def create_zenyu_invoice_layout():
         doc.type = "Side Panel"
 
     doc.layout = json.dumps(layout)
+    doc.flags.ignore_validate = True
+    doc.flags.ignore_mandatory = True
     doc.save(ignore_permissions=True)
     print(f"✓ Created layout for Zenyu Invoice")
 
@@ -145,6 +149,8 @@ def create_zenyu_product_layout():
         doc.type = "Side Panel"
 
     doc.layout = json.dumps(layout)
+    doc.flags.ignore_validate = True
+    doc.flags.ignore_mandatory = True
     doc.save(ignore_permissions=True)
     print(f"✓ Created layout for Zenyu Product")
 
