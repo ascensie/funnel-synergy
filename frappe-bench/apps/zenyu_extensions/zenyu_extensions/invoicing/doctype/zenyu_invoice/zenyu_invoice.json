@@ -1,0 +1,310 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "format:FAC-{YYYY}-{####}",
+ "creation": "2025-10-01 14:00:00",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "customer",
+  "contact_person",
+  "customer_name",
+  "column_break_1",
+  "invoice_date",
+  "due_date",
+  "payment_terms",
+  "column_break_2",
+  "status",
+  "payment_status",
+  "section_break_reference",
+  "quote_reference",
+  "section_break_items",
+  "items",
+  "section_break_totals",
+  "net_total",
+  "btw_0",
+  "btw_9",
+  "btw_21",
+  "column_break_totals",
+  "total_btw",
+  "grand_total",
+  "section_break_payment",
+  "payment_link",
+  "payment_url",
+  "payment_qr_code",
+  "column_break_payment",
+  "paid_amount",
+  "outstanding_amount",
+  "paid_at",
+  "section_break_notes",
+  "notes",
+  "terms_and_conditions",
+  "section_break_attachment",
+  "pdf_attachment"
+ ],
+ "fields": [
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Klant (Organisatie)",
+   "options": "CRM Organization",
+   "reqd": 1
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Link",
+   "label": "Contactpersoon",
+   "options": "CRM Contact"
+  },
+  {
+   "fetch_from": "customer.organization_name",
+   "fieldname": "customer_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Klantnaam",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "invoice_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Factuurdatum",
+   "reqd": 1
+  },
+  {
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Vervaldatum",
+   "reqd": 1
+  },
+  {
+   "default": "14",
+   "fieldname": "payment_terms",
+   "fieldtype": "Select",
+   "label": "Betalingstermijn",
+   "options": "Direct\n7\n14\n30\n60\n90"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Concept",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Status",
+   "options": "Concept\nOpenstaand\nBetaald\nAchterstallig\nGeannuleerd",
+   "reqd": 1
+  },
+  {
+   "default": "In afwachting",
+   "fieldname": "payment_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Betaalstatus",
+   "options": "In afwachting\nGedeeltelijk\nBetaald",
+   "reqd": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_reference",
+   "fieldtype": "Section Break",
+   "label": "Referentie"
+  },
+  {
+   "fieldname": "quote_reference",
+   "fieldtype": "Link",
+   "label": "Offerte Referentie",
+   "options": "Zenyu Quote"
+  },
+  {
+   "fieldname": "section_break_items",
+   "fieldtype": "Section Break",
+   "label": "Factuurregels"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Items",
+   "options": "Zenyu Invoice Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_totals",
+   "fieldtype": "Section Break",
+   "label": "Totalen"
+  },
+  {
+   "fieldname": "net_total",
+   "fieldtype": "Currency",
+   "label": "Totaal excl. BTW",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "btw_0",
+   "fieldtype": "Currency",
+   "label": "BTW 0%",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "btw_9",
+   "fieldtype": "Currency",
+   "label": "BTW 9%",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "btw_21",
+   "fieldtype": "Currency",
+   "label": "BTW 21%",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_totals",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_btw",
+   "fieldtype": "Currency",
+   "label": "Totaal BTW",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "grand_total",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Totaal incl. BTW",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_payment",
+   "fieldtype": "Section Break",
+   "label": "Betaalinformatie"
+  },
+  {
+   "fieldname": "payment_link",
+   "fieldtype": "Link",
+   "label": "Payment Link",
+   "options": "Payment Link",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "payment_link.payment_url",
+   "fieldname": "payment_url",
+   "fieldtype": "Data",
+   "label": "Betaallink",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "payment_link.qr_code",
+   "fieldname": "payment_qr_code",
+   "fieldtype": "Attach Image",
+   "label": "Betaal QR Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_payment",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "paid_amount",
+   "fieldtype": "Currency",
+   "label": "Betaald Bedrag",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "outstanding_amount",
+   "fieldtype": "Currency",
+   "label": "Openstaand Bedrag",
+   "options": "EUR",
+   "read_only": 1
+  },
+  {
+   "fieldname": "paid_at",
+   "fieldtype": "Datetime",
+   "label": "Betaald Op",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_notes",
+   "fieldtype": "Section Break",
+   "label": "Opmerkingen en voorwaarden"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "Opmerkingen"
+  },
+  {
+   "fieldname": "terms_and_conditions",
+   "fieldtype": "Text Editor",
+   "label": "Algemene Voorwaarden"
+  },
+  {
+   "fieldname": "section_break_attachment",
+   "fieldtype": "Section Break",
+   "label": "PDF"
+  },
+  {
+   "fieldname": "pdf_attachment",
+   "fieldtype": "Attach",
+   "label": "PDF Factuur"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-01 14:00:00",
+ "modified_by": "Administrator",
+ "module": "Invoicing",
+ "name": "Zenyu Invoice",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "title_field": "customer_name"
+}

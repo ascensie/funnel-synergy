@@ -270,6 +270,88 @@ def send_payment_confirmation_email(sales_invoice, amount):
     send_email(sales_invoice, amount, payment_method="iDEAL")
 
 @frappe.whitelist()
+def create_payment_link_for_invoice(invoice_name):
+    """
+    Create payment link for Zenyu Invoice
+    Args:
+        invoice_name: Zenyu Invoice name/ID
+    Returns:
+        Payment Link document
+    """
+    # Get invoice
+    invoice = frappe.get_doc("Zenyu Invoice", invoice_name)
+
+    # Get organization's payment gateway settings
+    organization = invoice.customer
+    settings = frappe.db.get_value(
+        "Payment Gateway Settings",
+        {"organization": organization, "is_active": 1},
+        ["name", "gateway_type", "test_mode"],
+        as_dict=True
+    )
+
+    if not settings:
+        frappe.throw(_("Geen actieve payment gateway gevonden voor deze organisatie"))
+
+    if settings.gateway_type != "Stripe":
+        frappe.throw(_("Alleen Stripe wordt ondersteund via deze methode"))
+
+    # Initialize Stripe
+    stripe_client = get_stripe_client(organization)
+
+    # Create Stripe Checkout Session for hosted payment page
+    try:
+        amount_cents = int(flt(invoice.grand_total) * 100)
+
+        checkout_session = stripe_client.checkout.Session.create(
+            payment_method_types=["ideal", "bancontact", "card"],
+            line_items=[{
+                "price_data": {
+                    "currency": "eur",
+                    "product_data": {
+                        "name": f"Factuur {invoice.name}",
+                        "description": invoice.customer_name,
+                    },
+                    "unit_amount": amount_cents,
+                },
+                "quantity": 1,
+            }],
+            mode="payment",
+            success_url=f"{get_url()}/payment-success?session_id={{CHECKOUT_SESSION_ID}}",
+            cancel_url=f"{get_url()}/payment-cancelled",
+            metadata={
+                "zenyu_invoice": invoice.name,
+                "organization": organization,
+            }
+        )
+
+        # Create Payment Link doc
+        payment_link = frappe.get_doc({
+            "doctype": "Payment Link",
+            "sales_invoice": invoice.name,  # Store reference
+            "organization": organization,
+            "customer_name": invoice.customer_name,
+            "amount": invoice.grand_total,
+            "currency": "EUR",
+            "status": "Pending",
+            "gateway_type": "Stripe",
+            "payment_url": checkout_session.url,
+            "gateway_payment_id": checkout_session.id,
+        })
+        payment_link.insert(ignore_permissions=True)
+
+        frappe.db.commit()
+
+        return payment_link
+
+    except stripe.error.StripeError as e:
+        frappe.log_error(f"Stripe Error: {str(e)}", "Stripe Payment Link Generation Failed")
+        frappe.throw(_("Fout bij het aanmaken van betaallink: {0}").format(str(e)))
+    except Exception as e:
+        frappe.log_error(frappe.get_traceback(), "Payment Link Generation Failed")
+        frappe.throw(_("Er is een fout opgetreden bij het aanmaken van de betaallink"))
+
+@frappe.whitelist()
 def test_connection(organization):
     """Test Stripe connection"""
     try:
