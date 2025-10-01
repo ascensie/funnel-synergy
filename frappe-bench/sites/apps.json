@@ -17,5 +17,35 @@
         "required": [],
         "idx": 2,
         "version": "2.0.0-dev"
+    },
+    "erpnext": {
+        "is_repo": true,
+        "resolution": {
+            "commit_hash": "24013ddf2727ef7049d81e81d8f49903c502628c",
+            "branch": "version-15"
+        },
+        "required": [],
+        "idx": 3,
+        "version": "15.81.0"
+    },
+    "builder": {
+        "is_repo": true,
+        "resolution": {
+            "commit_hash": "ec6cf8f9d9b47bcdaaad87eb2b0cb3e6bcd00389",
+            "branch": "develop"
+        },
+        "required": [],
+        "idx": 4,
+        "version": "1.18.0"
+    },
+    "insights": {
+        "is_repo": true,
+        "resolution": {
+            "commit_hash": "0aba5cc7b466d709c0d2156e444ced255b549703",
+            "branch": "develop"
+        },
+        "required": [],
+        "idx": 5,
+        "version": "3.0.26"
     }
 }

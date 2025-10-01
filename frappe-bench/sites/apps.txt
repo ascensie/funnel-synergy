@@ -1,2 +1,5 @@
 frappe
+insights
 crm
+erpnext
+builder
