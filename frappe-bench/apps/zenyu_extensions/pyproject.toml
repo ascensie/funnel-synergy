@@ -7,7 +7,9 @@ authors = [
 ]
 dependencies = [
     "frappe~=15.0",
-    "requests>=2.31.0"
+    "requests>=2.31.0",
+    "stripe>=10.0.0",
+    "qrcode[pil]>=7.4.0"
 ]
 requires-python = ">=3.10"
 readme = "README.md"
